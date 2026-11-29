@@ -2,7 +2,7 @@
 
 Ein digitales Tischgerät, das dich nicht motivieren möchte. Der **Bitbengel Anti-Adventskalender** läuft auf dem günstigen CYD (ESP32 mit 2,8-Zoll-Touchscreen): Ein genervter Smiley hält einen Zettel mit Demotivationssprüchen hoch. Im Dezember öffnest du täglich ein digitales Türchen – vor 7 Uhr gibt es stattdessen eine unfreundliche Ansage aus der Schiebeluke.
 
-**Version:** `1.0.0` · **Projektseite:** [bitbengel.de](https://bitbengel.de) · **Status:** Version 1.0.0 (vom Projektentwickler auf der Zielhardware nach bestem Wissen getestet; kein vollständiger automatisierter Regressionstest)
+**Version:** `1.0.0` · **Projektseite:** [bitbengel.de](https://bitbengel.de) · **Status:** Version 1.0.0 – auf meinem CYD praktisch getestet
 
 ## Funktionen
 
@@ -110,7 +110,7 @@ AntiAdventskalender/
 
 ## Bekannte Einschränkungen
 
-- Der Projektentwickler hat die Funktionen auf seinem CYD soweit möglich praktisch getestet. Ein vollständiger automatisierter Regressionstest oder unabhängiger Hardwaretest ist nicht dokumentiert.
+- Ich habe die Firmware auf meinem CYD getestet und die Funktionen im Rahmen der Entwicklung überprüft.
 - Keine RTC: Nach stromlosem Neustart offline ist die Uhrzeit nicht verlässlich.
 - Die 500 Tagessprüche werden für schnelle Auswahl im RAM gehalten; Speicherbedarf ist für das angegebene CYD ausgelegt.
 - Bei fehlender/falscher Flash-Datenpartition sind persistente Änderungen an Sprüchen gegebenenfalls nicht verfügbar.
