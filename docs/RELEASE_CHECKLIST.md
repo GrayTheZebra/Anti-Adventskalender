@@ -3,7 +3,7 @@
 - [x] Versionsnummer im Sketch und im README/Changelog auf 1.0.0 gesetzt
 - [x] Quellen, Standard-Sprüche-CSV, Konfigurationsreferenz, GitHub-Dateien vorhanden
 - [x] Keine privaten WLAN-Zugangsdaten als Konstanten im Quellcode eingetragen (statische Sichtprüfung)
-- [ ] **Lizenz bewusst festlegen und LICENSE-Datei hinzufügen**, falls externe Nutzung/Nachbau erlaubt werden soll
+- [x] PolyForm Noncommercial 1.0.0 festgelegt und LICENSE-Datei hinzugefügt
 - [ ] Arduino IDE: esp32 Core 3.3.12, TFT_eSPI 2.5.43; Sketch kompilieren
 - [ ] Passendes Flash-Partitionsschema mit LittleFS-Datenpartition auswählen und testen
 - [ ] Hardwaretest Display, Touch, Helligkeit, erster Bootvorgang
@@ -14,7 +14,10 @@
 - [ ] CSV-Import/Export, neuen Spruch anlegen/löschen, Backup und Wiederherstellung testen
 - [ ] WebUI nicht über das Internet freigeben; sichere Netzumgebung für Konfiguration dokumentieren
 - [ ] Falls gewünscht Screenshots/Projektfotos hinzufügen (keine fremden Bildrechte verletzen)
-- [ ] GitHub-Repository erstellen, Quellen hochladen, Tag `v1.0.0` und Release anlegen
+- [x] GitHub-Repository erstellen und Quellen auf `main` hochladen
+- [ ] Tag `v1.0.0` und Release auf GitHub anlegen
+
+Hinweis: Der Projektentwickler hat die Firmware am CYD soweit möglich praktisch getestet. Die einzelnen Prüfpunkte oben sind deshalb nicht automatisch als vollständig und reproduzierbar verifiziert markiert.
 
 ## Beispiel für Git-Kommandos
 
