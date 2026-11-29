@@ -2,7 +2,7 @@
 
 Ein digitales Tischgerät, das dich nicht motivieren möchte. Der **Bitbengel Anti-Adventskalender** läuft auf dem günstigen CYD (ESP32 mit 2,8-Zoll-Touchscreen): Ein genervter Smiley hält einen Zettel mit Demotivationssprüchen hoch. Im Dezember öffnest du täglich ein digitales Türchen – vor 7 Uhr gibt es stattdessen eine unfreundliche Ansage aus der Schiebeluke.
 
-**Version:** `1.0.0` · **Projektseite:** [bitbengel.de](https://bitbengel.de) · **Status:** Release-Kandidat (noch kein dokumentierter vollständiger Hardware-/Regressionstest dieser Paketversion)
+**Version:** `1.0.0` · **Projektseite:** [bitbengel.de](https://bitbengel.de) · **Status:** Version 1.0.0 (vom Projektentwickler auf der Zielhardware nach bestem Wissen getestet; kein vollständiger automatisierter Regressionstest)
 
 ## Funktionen
 
@@ -110,7 +110,7 @@ AntiAdventskalender/
 
 ## Bekannte Einschränkungen
 
-- Die Release-Zusammenstellung wurde strukturell und statisch geprüft, **nicht** mit der Arduino-Toolchain kompiliert oder vollständig auf dem realen CYD getestet.
+- Der Projektentwickler hat die Funktionen auf seinem CYD soweit möglich praktisch getestet. Ein vollständiger automatisierter Regressionstest oder unabhängiger Hardwaretest ist nicht dokumentiert.
 - Keine RTC: Nach stromlosem Neustart offline ist die Uhrzeit nicht verlässlich.
 - Die 500 Tagessprüche werden für schnelle Auswahl im RAM gehalten; Speicherbedarf ist für das angegebene CYD ausgelegt.
 - Bei fehlender/falscher Flash-Datenpartition sind persistente Änderungen an Sprüchen gegebenenfalls nicht verfügbar.
@@ -120,4 +120,4 @@ AntiAdventskalender/
 
 Fehlerberichte, Hardware-Revision und Reproduktionsschritte sind willkommen (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)). Versionshistorie: [`CHANGELOG.md`](CHANGELOG.md). Vor dem ersten öffentlichen GitHub-Release bitte [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) durchgehen.
 
-**Lizenz:** Für dieses Projekt ist noch **keine Lizenz ausgewählt**. Das Repository erhält deshalb nicht automatisch eine MIT-/GPL-Lizenz. Ohne ausdrückliche Lizenzierung bestehen grundsätzlich keine pauschalen Nutzungs- und Änderungsrechte für Dritte. Hinweise zur Auswahl: [`docs/LIZENZ.md`](docs/LIZENZ.md).
+**Lizenz:** [PolyForm Noncommercial 1.0.0](LICENSE): private und sonstige nichtkommerzielle Nutzung, Änderung und Weitergabe nach Lizenzbedingungen erlaubt; kommerzielle Nutzung benötigt eine gesonderte Erlaubnis. Die Bibliotheken Dritter haben eigene Lizenzen. Erläuterung: [`docs/LIZENZ.md`](docs/LIZENZ.md).
