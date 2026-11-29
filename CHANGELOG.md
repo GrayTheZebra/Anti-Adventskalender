@@ -13,4 +13,6 @@ Enthalten:
 - WLAN-Einrichtung oder Offlinebetrieb mit manueller Uhr
 - NTP, Sommer-/Winterzeit, Backup, CSV-Import/Export, Helligkeit/Nachtmodus
 
-**Validierung:** ZIP-/Dateistruktur und Versionsstellen geprüft; Hardware- und Arduino-Kompilierungstest stehen noch aus.
+**Validierung:** ZIP-/Dateistruktur und Versionsstellen geprüft. Der Projektentwickler hat die Firmware auf seiner Zielhardware soweit möglich praktisch getestet; ein vollständiger automatisierter Regressionstest ist nicht dokumentiert.
+
+**Lizenz:** PolyForm Noncommercial 1.0.0 für die eigenen Projektbestandteile.
