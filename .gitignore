@@ -1,0 +1,31 @@
+# Lokale IDE-/Editor-Dateien
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Build-Ausgaben / temporaere Artefakte
+build/
+.pio/
+*.elf
+*.bin
+*.map
+*.o
+*.d
+*.hex
+*.uf2
+
+# Lokale Konfiguration / Zugangsdaten
+.env
+.env.*
+secrets.h
+Secrets.h
+credentials.h
+Credentials.h
+*.local.h
+
+# Backups aus dem WebUI
+*.backup
+*.bak
