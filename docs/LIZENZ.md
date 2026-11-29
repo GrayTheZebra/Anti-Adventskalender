@@ -1,7 +1,12 @@
-# Lizenzentscheidung vor Veröffentlichung
+# Lizenz
 
-Für diesen Projektstand wurde **keine Lizenz autorisiert**. Deshalb liegt bewusst keine `LICENSE`-Datei bei.
+Dieses Projekt ist unter der **PolyForm Noncommercial License 1.0.0** veröffentlicht.
 
-Vor Veröffentlichung entscheiden, ob Dritte den Code nur ansehen oder auch kopieren, ändern, verbreiten und kommerziell nutzen dürfen sollen. Mögliche Richtungen sind zum Beispiel MIT (kurz und permissiv) oder GPL-3.0 (Copyleft). Abhängigkeiten wie TFT_eSPI und WiFiManager besitzen eigene Lizenzbedingungen; deren Hinweise sollten beim Vertrieb von Firmware beachtet werden.
+- [Lizenzdatei im Repository](../LICENSE)
+- [Offizieller vollständiger Lizenztext](https://polyformproject.org/licenses/noncommercial/1.0.0/)
 
-**Nicht automatisch von diesem Dokument abgeleitet:** Die Lizenz einer Abhängigkeit ist keine ausdrückliche Lizenz für dieses Projekt. Nach der Entscheidung passende vollständige Lizenzdatei mit korrektem Copyright-Hinweis ergänzen.
+Nichtkommerzielle Nutzung, Änderungen und Weitergabe sind nach den Bedingungen dieser Lizenz erlaubt. **Kommerzielle Nutzung ist nicht gestattet**, sofern nicht ausdrücklich eine gesonderte Erlaubnis des Rechteinhabers vorliegt.
+
+Copyright 2026 GrayTheZebra – Bitbengel, https://bitbengel.de
+
+**Wichtig:** Diese Lizenz gilt für die eigenen Projektbestandteile. Fremde Bibliotheken wie TFT_eSPI, XPT2046_Touchscreen und WiFiManager behalten ihre jeweiligen eigenen Lizenzen. Die nichtkommerzielle Einschränkung macht dieses Projekt nicht zu Open Source im engeren OSI-Sinn.
