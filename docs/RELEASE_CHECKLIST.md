@@ -17,7 +17,7 @@
 - [x] GitHub-Repository erstellen und Quellen auf `main` hochladen
 - [ ] Tag `v1.0.0` und Release auf GitHub anlegen
 
-Hinweis: Der Projektentwickler hat die Firmware am CYD soweit möglich praktisch getestet. Die einzelnen Prüfpunkte oben sind deshalb nicht automatisch als vollständig und reproduzierbar verifiziert markiert.
+Hinweis: Ich habe die Firmware auf meinem CYD während der Entwicklung getestet. Die Checkliste bleibt als Orientierung für die abschließende Release-Prüfung bestehen.
 
 ## Beispiel für Git-Kommandos
 
