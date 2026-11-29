@@ -2,7 +2,7 @@
 
 Ein digitales Tischgerät, das dich nicht motivieren möchte. Der **Bitbengel Anti-Adventskalender** läuft auf dem günstigen CYD (ESP32 mit 2,8-Zoll-Touchscreen): Ein genervter Smiley hält einen Zettel mit Demotivationssprüchen hoch. Im Dezember öffnest du täglich ein digitales Türchen – vor 7 Uhr gibt es stattdessen eine unfreundliche Ansage aus der Schiebeluke.
 
-**Version:** `1.0.0` · **Projektseite:** [bitbengel.de](https://bitbengel.de) · **Status:** Version 1.0.0 – auf meinem CYD praktisch getestet
+**Version:** `1.0.1` · **Projektseite:** [bitbengel.de](https://bitbengel.de) · **Status:** Version 1.0.1 – auf meinem CYD praktisch getestet
 
 ## Funktionen
 
@@ -118,6 +118,6 @@ AntiAdventskalender/
 
 ## Mitmachen und Veröffentlichung
 
-Fehlerberichte, Hardware-Revision und Reproduktionsschritte sind willkommen (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)). Versionshistorie: [`CHANGELOG.md`](CHANGELOG.md). Vor dem ersten öffentlichen GitHub-Release bitte [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) durchgehen.
+Fehlerberichte, Hardware-Revision und Reproduktionsschritte sind willkommen (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)). Versionshistorie: [`CHANGELOG.md`](CHANGELOG.md). Vor neuen Releases die [`Release-Checkliste`](docs/RELEASE_CHECKLIST.md) durchgehen.
 
 **Lizenz:** [PolyForm Noncommercial 1.0.0](LICENSE): private und sonstige nichtkommerzielle Nutzung, Änderung und Weitergabe nach Lizenzbedingungen erlaubt; kommerzielle Nutzung benötigt eine gesonderte Erlaubnis. Die Bibliotheken Dritter haben eigene Lizenzen. Erläuterung: [`docs/LIZENZ.md`](docs/LIZENZ.md).
