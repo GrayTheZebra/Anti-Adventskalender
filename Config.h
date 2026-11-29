@@ -2,7 +2,7 @@
 #include <Arduino.h>
 
 // Release-Version zentral fuer Sketch und serielle Diagnose.
-#define ANTI_ADVENT_VERSION "1.0.0"
+#define ANTI_ADVENT_VERSION "1.0.1"
 
 // =============================================
 // Anti-Adventskalender – benutzerseitige Optionen
