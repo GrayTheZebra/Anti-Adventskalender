@@ -1,4 +1,4 @@
-// Bitbengel – Anti-Adventskalender 1.0.0
+// Bitbengel – Anti-Adventskalender 1.0.1
 // CYD ESP32-2432S028 (Dual USB), ST7789 und resistiver XPT2046
 // Arduino IDE: ESP32 Core 3.3.12, TFT_eSPI 2.5.43
 // WLAN-Zugangsdaten werden ueber WiFiManager eingerichtet
