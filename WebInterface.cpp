@@ -57,24 +57,42 @@ int argInt(const char* name,int fallback=-1){
 }
 void changed() {Calendar::refresh();Character::calendarChanged();Display::refreshBrightness();}
 
+// Große HTML-Seiten stueckweise uebertragen statt den kompletten HTML-Text im Heap zu halten.
+void beginHtml(const String& title) {
+  server.sendHeader("Cache-Control", "no-store");
+  server.setContentLength(CONTENT_LENGTH_UNKNOWN);
+  server.send(200, "text/html; charset=utf-8", "");
+  server.sendContent(page(title));
+}
+void htmlChunk(const String& part) {
+  server.sendContent(part);
+  delay(0); // WLAN-Task und Watchdog Gelegenheit zur Ausfuehrung geben.
+}
+void endHtml() {
+  htmlChunk("</body></html>");
+  server.sendContent("");
+}
 void home(){
   if(!allowed())return;
   int cat=argInt("cat",0);if(cat<0||cat>=Messages::categoryCount())cat=0;
-  String body=page("Sprücheverwaltung");
+  beginHtml("Sprücheverwaltung");
+  String header;header.reserve(1100);
   for(uint8_t c=0;c<Messages::categoryCount();c++)
-    body+="<a href='/?cat="+String(c)+"'>"+html(Messages::categoryName(c))+"</a> · ";
-  body+="<h2>"+html(Messages::categoryName(cat))+"</h2>";
-  if(cat==5)body+="<p><small>Die Datumstexte werden nur bei fest reservierten Tagen oder manuell gesetzten Abweichungen verwendet.</small></p>";
+    header+="<a href='/?cat="+String(c)+"'>"+html(Messages::categoryName(c))+"</a> · ";
+  header+="<h2>"+html(Messages::categoryName(cat))+"</h2>";
+  if(cat==5)header+="<p><small>Die Datumstexte werden nur bei fest reservierten Tagen oder manuell gesetzten Abweichungen verwendet.</small></p>";
+  htmlChunk(header);
   for(uint8_t i=0;i<Messages::entryCount(cat);i++) {
-    body+="<article><strong>"+String(i+1)+"</strong>";
-    body+="<form action='/save' method='post'><input name='cat' type='hidden' value='"+String(cat)+"'>";
-    body+="<input name='id' type='hidden' value='"+String(i)+"'><textarea maxlength='220' required name='text'>";
-    body+=html(Messages::entry(cat,i));body+="</textarea><button>Speichern</button></form>";
-    body+="<form action='/reset' method='post'><input name='cat' type='hidden' value='"+String(cat)+"'>";
-    body+="<input name='id' type='hidden' value='"+String(i)+"'><button>Original wiederherstellen</button></form></article>";
-    if(body.length()>27000) {server.send(507,"text/plain","Seite zu gross");return;}
+    String item;item.reserve(1000);
+    item+="<article><strong>"+String(i+1)+"</strong>";
+    item+="<form action='/save' method='post'><input name='cat' type='hidden' value='"+String(cat)+"'>";
+    item+="<input name='id' type='hidden' value='"+String(i)+"'><textarea maxlength='220' required name='text'>";
+    item+=html(Messages::entry(cat,i));item+="</textarea><button>Speichern</button></form>";
+    item+="<form action='/reset' method='post'><input name='cat' type='hidden' value='"+String(cat)+"'>";
+    item+="<input name='id' type='hidden' value='"+String(i)+"'><button>Original wiederherstellen</button></form></article>";
+    htmlChunk(item);
   }
-  body+="</body></html>";server.send(200,"text/html; charset=utf-8",body);
+  endHtml();
 }
 void savePhrase(bool reset) {
   if(!allowed())return;
@@ -87,29 +105,33 @@ void savePhrase(bool reset) {
 void daily(){
   if(!allowed())return;
   int p=argInt("page",0);int n=DailyPool::count();if(p<0)p=0;
-  if(p>0&&p*20>=n)p=(n-1)/20;
-  String body=page("Freie Tagessprüche");
-  body+="<h2>"+String(n)+" frei verteilbare Tagessprüche</h2>";
-  body+="<p><small>Bei jedem Datum bleibt die zufällige Zuordnung für dasselbe Kalenderjahr stabil."
-        " Alle 500 übernommenen Originaltexte stehen im Flash; eigene Änderungen werden in LittleFS gespeichert.</small></p>";
-  body+="<p><a href='/daily.csv'>CSV exportieren</a> · <a href='/backup'>CSV importieren / Backup</a></p>";
-  body+="<p>Seite "+String(p+1)+" von "+String(max(1,(n+19)/20))+" · ";
-  if(p>0)body+="<a href='/daily?page="+String(p-1)+"'>Zurück</a> · ";
-  if((p+1)*20<n)body+="<a href='/daily?page="+String(p+1)+"'>Weiter</a>";
-  body+="</p>";
+  if(p>0&&p*20>=n)p=max(0,(n-1)/20);
+  beginHtml("Freie Tagessprüche");
+  String header;header.reserve(1100);
+  header+="<h2>"+String(n)+" frei verteilbare Tagessprüche</h2>";
+  header+="<p><small>Bei jedem Datum bleibt die zufällige Zuordnung für dasselbe Kalenderjahr stabil."
+          " Alle 500 übernommenen Originaltexte stehen im Flash; eigene Änderungen werden in LittleFS gespeichert.</small></p>";
+  header+="<p><a href='/daily.csv'>CSV exportieren</a> · <a href='/backup'>CSV importieren / Backup</a></p>";
+  header+="<p>Seite "+String(p+1)+" von "+String(max(1,(n+19)/20))+" · ";
+  if(p>0)header+="<a href='/daily?page="+String(p-1)+"'>Zurück</a> · ";
+  if((p+1)*20<n)header+="<a href='/daily?page="+String(p+1)+"'>Weiter</a>";
+  header+="</p>";
+  htmlChunk(header);
   for(int i=p*20;i<min(n,(p+1)*20);i++){
-    body+="<article><strong>Spruch "+String(i+1)+"</strong>";
-    body+="<form method='post' action='/daily/save'><input name='id' type='hidden' value='"+String(i)+"'>";
-    body+="<label>Kategorie<input maxlength='60' name='category' value='"+html(DailyPool::category(i))+"' required></label>";
-    body+="<label>Spruch<textarea maxlength='350' name='text' required>"+html(DailyPool::text(i))+"</textarea></label>";
-    body+="<button>Speichern</button></form>";
-    body+="<form method='post' action='/daily/delete' onsubmit=\"return confirm('Diesen Spruch löschen?')\">";
-    body+="<input type='hidden' name='id' value='"+String(i)+"'><button class='danger'>Löschen</button></form></article>";
+    String item;item.reserve(1050);
+    item+="<article><strong>Spruch "+String(i+1)+"</strong>";
+    item+="<form method='post' action='/daily/save'><input name='id' type='hidden' value='"+String(i)+"'>";
+    item+="<label>Kategorie<input maxlength='60' name='category' value='"+html(DailyPool::category(i))+"' required></label>";
+    item+="<label>Spruch<textarea maxlength='350' name='text' required>"+html(DailyPool::text(i))+"</textarea></label>";
+    item+="<button>Speichern</button></form>";
+    item+="<form method='post' action='/daily/delete' onsubmit=\"return confirm('Diesen Spruch löschen?')\">";
+    item+="<input type='hidden' name='id' value='"+String(i)+"'><button class='danger'>Löschen</button></form></article>";
+    htmlChunk(item);
   }
-  body+="<article><h3>Neuen Spruch hinzufügen</h3><form method='post' action='/daily/add'>";
-  body+="<label>Kategorie<input maxlength='60' name='category' value='Allgemein' required></label>";
-  body+="<label>Spruch<textarea maxlength='350' name='text' required></textarea></label><button>Hinzufügen</button></form></article>";
-  body+="</body></html>";server.send(200,"text/html; charset=utf-8",body);
+  htmlChunk("<article><h3>Neuen Spruch hinzufügen</h3><form method='post' action='/daily/add'>"
+            "<label>Kategorie<input maxlength='60' name='category' value='Allgemein' required></label>"
+            "<label>Spruch<textarea maxlength='350' name='text' required></textarea></label><button>Hinzufügen</button></form></article>");
+  endHtml();
 }
 void editDaily(int action){
   if(!allowed())return;
